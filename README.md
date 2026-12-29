@@ -3,7 +3,6 @@
 Prompt linter: find vague words in AI instructions before you send them.
 
 Words like "appropriately", "as needed", or 「適宜」 make AI output unpredictable.
-
 This single-file Python tool flags them and suggests what to specify instead.
 
 No dependencies.
@@ -19,16 +18,28 @@ Exit code 1 means vague words were found.
 ## AGENTS.md linter
 
 `agents_md_checker.py` checks whether your AGENTS.md tells coding agents
-
 what they need: setup commands, test commands, boundaries, style
-
 conventions, and a definition of done. Missing sections make AI coding
-
 agents guess.
 
     python3 agents_md_checker.py path/to/AGENTS.md
 
 Exit code 1 means required sections are missing.
+
+## Rewrite-by-audience checker （書き分け指示文チェッカー）
+
+`rewrite_checker.py` diagnoses a rewrite instruction （書き分け） before you
+send it: is the audience named, the purpose stated, length and tone fixed,
+the facts that must survive listed, and the output format set? Each missing
+piece is flagged with what to specify instead.
+
+    python3 rewrite_checker.py "この文章を書き直して"
+    # MISSING audience （読み手）: Name who will read the rewrite ...
+
+    python3 rewrite_checker.py "初心者向けに、購入を促すため、300字以内で丁寧語に書き直し、価格と発売日はそのまま残し、見出し＋箇条書きの形式で出力して"
+    # OK: audience, purpose, length, tone, must-keep facts, and format are all specified.
+
+Exit code 1 means missing pieces were found.
 
 ## Example rule: confirmation boundaries
 
