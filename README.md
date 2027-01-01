@@ -15,6 +15,31 @@ No dependencies.
 
 Exit code 1 means vague words were found.
 
+## Install
+
+No dependencies. Python 3 only.
+
+    git clone https://github.com/sunamon37/ambiguous-prompt-checker.git
+    cd ambiguous-prompt-checker
+
+## Examples
+
+1. Vague instruction (flagged, exit code 1):
+
+       python3 checker.py "Please fix it appropriately as needed"
+       # flags "appropriately" and "as needed": specify what counts as fixed,
+       # and the condition that triggers the fix.
+
+2. Specific instruction (passes, exit code 0):
+
+       python3 checker.py "Fix the login bug; done when the test suite passes"
+       # OK: the target and the completion condition are both stated.
+
+3. Check a whole instruction file before sending it:
+
+       python3 checker.py --file instruction.txt
+       # Lists every vague phrase with what to specify instead.
+
 ## AGENTS.md linter
 
 `agents_md_checker.py` checks whether your AGENTS.md tells coding agents
